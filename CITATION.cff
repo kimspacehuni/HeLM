@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use HeLM in your research, please cite the paper below."
+type: software
+title: "HeLM"
+authors:
+  - family-names: Kim
+    given-names: Gyeonghun
+  - family-names: Kim
+    given-names: Donghoon
+  - family-names: Choi
+    given-names: Minsoo
+  - family-names: Lee
+    given-names: Suyun
+repository-code: "https://github.com/kimspacehuni/HeLM"
+url: "https://kimspacehuni.github.io/HeLM/"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation"
+  authors:
+    - family-names: Kim
+      given-names: Gyeonghun
+    - family-names: Kim
+      given-names: Donghoon
+    - family-names: Choi
+      given-names: Minsoo
+    - family-names: Lee
+      given-names: Suyun
+  journal: arXiv
+  year: 2026
+  url: "https://arxiv.org/abs/2611.02660"

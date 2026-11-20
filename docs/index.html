@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 
-<link rel="stylesheet" href="static/css/style.css?v=compact-method-20261104">
+<link rel="stylesheet" href="static/css/style.css?v=research-summary">
 <link rel="icon" type="image/png" href="static/images/favicon.png">
 </head>
 <body>
@@ -59,6 +59,25 @@
     <h2>Abstract</h2>
     <p>HeLM (Hierarchical Explicit Language Memory) is a hierarchical VLM–VLA framework from Seoul National University (SNU) for non-Markovian robot manipulation, including inter-episode tasks. A high-level vision-language model maintains working memory within an episode and episodic context across episodes. Memory is updated when a task-relevant event occurs, and action commands guide a low-level robot policy.</p>
     <p>We evaluate HeLM on 10 real-world tasks with 56 variants, covering counting, ordered actions and object history, including five inter-episode tasks that require persistent context across instruction boundaries. HeLM improves intra-episode subtask success by 12.8 percentage points over the strongest baseline and achieves 78% subtask success on compositional generalization tasks. The paper reports up to 4.5× less memory and 2.5× faster inference than the keyframe baseline at long horizons.</p>
+  </div>
+</section>
+
+<section id="research-summary" class="paper-overview" aria-labelledby="research-summary-title">
+  <div class="wrap abstract-content">
+    <h2 id="research-summary-title">Research summary</h2>
+
+    <h3>Problem: The current observation can miss task history</h3>
+    <p>A standard VLA policy conditioned on the current observation <i>o</i><sub>t</sub> and instruction <i>I</i> assumes they provide enough information to choose the next action. For a history-dependent task, the inferred state <i>s</i><sub>t</sub> can change when observation history is available:</p>
+    <p><i>P</i>(<i>s</i><sub>t</sub> | <i>o</i><sub>t</sub>, <i>I</i>) ≠ <i>P</i>(<i>s</i><sub>t</sub> | <i>o</i><sub>0:t</sub>, <i>I</i>).</p>
+    <p>For example, the scene can look the same before a button press and after the button is released, even though the next action depends on how many presses have already occurred.</p>
+
+    <h3>Core mechanism: Two-stage inference and structured memory</h3>
+    <p><strong>Detect Mode</strong> checks for a task-relevant event at each action-chunk boundary. <strong>Update Mode</strong> revises the memory and next action command when an event is detected or the instruction changes. The low-level VLA executes the command.</p>
+    <p>The explicit language memory is <i>M</i><sub>t</sub> = ⟨<i>m</i><sup>work</sup><sub>t</sub>, <i>m</i><sup>epi</sup><sub>t</sub>⟩. Working memory records progress within the current instruction. Episodic context retains relevant facts across instruction boundaries.</p>
+
+    <h3>Key quantitative results</h3>
+    <p>Across 10 real-world tasks with 56 variants, HeLM achieved <strong>85.7%</strong> mean intra-episode subtask success versus <strong>72.9%</strong> for Keyframe-HLP, a gain of <strong>12.8 percentage points</strong>. HeLM achieved <strong>89.2%</strong> mean inter-episode subtask success.</p>
+    <p>For an 8-event episode, the paper reports peak VRAM <strong>under 6 GB</strong> for HeLM versus <strong>28 GB</strong> for Keyframe-HLP. The paper summarizes the long-horizon comparison as up to <strong>4.5× less memory</strong> and <strong>2.5× faster inference</strong> than Keyframe-HLP. See <a href="https://arxiv.org/html/2611.02660v1#S5">the paper’s evaluation and Figure 6</a>.</p>
   </div>
 </section>
 

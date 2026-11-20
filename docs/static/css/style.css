@@ -683,3 +683,13 @@ footer { border-top: 1px solid var(--border); padding: 35px 0; }
   .llp-policy .step-tag { display: none; }
 }
 @media (max-width: 380px) { .update-memory { grid-template-columns: 1fr; } .hlp-steps .step-tag { display: none; } }
+
+#research-summary h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin-top: 24px;
+}
+
+#research-summary h3 + p {
+  margin-top: 8px;
+}

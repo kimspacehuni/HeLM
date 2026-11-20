@@ -185,6 +185,20 @@ export PYTHONPATH="$(pwd)${PYTHONPATH:+:$PYTHONPATH}"
 
 ---
 
+## Code, task specifications, and evaluation data
+
+| Resource | Location |
+|---|---|
+| High-level policy (HLP) training | [Training instructions](#training) · [Training code](train/train_helm/) |
+| Low-level policy (LLP) training | [π0 training code](train/train_llp/) |
+| HLP evaluation and real-time robot inference | [HLP evaluation](evaluate/eval_helm/) · [Real-time inference](evaluate/eval_HLP_LLP/) |
+| TaskSpec examples | [Real-world TaskSpecs](helm_datasets/taskspecs/) · [Two-episode counting example](helm_datasets/taskspecs/example.json) |
+| Full evaluation-suite definition | [Table 6 and Appendix B.1 of the paper](https://arxiv.org/html/2611.02660v1#A2) |
+
+The paper defines 10 real-world tasks with 56 variants. This repository includes TaskSpec JSON files for 51 of those variants across all 10 tasks. For A3 (Wipe the Window), it includes one of the six evaluated orderings. The TaskSpecs describe instructions, events, and memory transitions. A complete collection of the recorded evaluation trajectories is not included in this repository.
+
+Use [CITATION.cff](CITATION.cff) to cite the paper when using this code.
+
 ## Dataset Pipeline
 
 The `helm_datasets/` package builds the HeLM training dataset from raw robot demonstration videos in LeRobot format. Training data consists of ~130k scene frames annotated with event labels and memory states.
