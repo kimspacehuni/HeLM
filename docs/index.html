@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation</title>
-<meta name="description" content="HeLM establishes explicit natural language as a memory representation for VLA-based robot manipulation, with a working-episodic structure and event-triggered updates.">
+<title>HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation | SNU Robot Learning</title>
+<meta name="description" content="HeLM is a hierarchical VLM–VLA framework from Seoul National University (SNU) for non-Markovian robot manipulation and inter-episode tasks with explicit language memory.">
+<link rel="canonical" href="https://kimspacehuni.github.io/HeLM/">
 
 <!-- og:image must be an absolute URL — scrapers do not resolve relative paths.
      It is also a JPEG rather than the WebP source, since some scrapers
      (LinkedIn in particular) still do not render WebP previews. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kimspacehuni.github.io/HeLM/">
-<meta property="og:title" content="HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation">
-<meta property="og:description" content="Explicit language as a memory representation for VLA-based manipulation. 12.8 percentage points higher intra-episode subtask success than the strongest baseline, 78% compositional generalization, and up to 4.5x less memory at long horizons.">
+<meta property="og:title" content="HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation | SNU">
+<meta property="og:description" content="HeLM is a hierarchical VLM–VLA framework from Seoul National University (SNU) for non-Markovian robot manipulation and inter-episode tasks with explicit language memory.">
 <meta property="og:image" content="https://kimspacehuni.github.io/HeLM/static/images/og_card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="626">
@@ -56,7 +57,7 @@
 <section id="overview" class="paper-overview">
   <div class="wrap abstract-content">
     <h2>Abstract</h2>
-    <p>HeLM introduces explicit language memory for VLM-guided non-Markovian manipulation. A high-level vision-language model maintains working memory within an episode and episodic context across episodes. Memory is updated when a task-relevant event occurs, and action commands guide a low-level robot policy.</p>
+    <p>HeLM (Hierarchical Explicit Language Memory) is a hierarchical VLM–VLA framework from Seoul National University (SNU) for non-Markovian robot manipulation, including inter-episode tasks. A high-level vision-language model maintains working memory within an episode and episodic context across episodes. Memory is updated when a task-relevant event occurs, and action commands guide a low-level robot policy.</p>
     <p>We evaluate HeLM on 10 real-world tasks with 56 variants, covering counting, ordered actions and object history, including five inter-episode tasks that require persistent context across instruction boundaries. HeLM improves intra-episode subtask success by 12.8 percentage points over the strongest baseline and achieves 78% subtask success on compositional generalization tasks. The paper reports up to 4.5× less memory and 2.5× faster inference than the keyframe baseline at long horizons.</p>
   </div>
 </section>

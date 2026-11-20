@@ -1,8 +1,8 @@
 # HeLM: Hierarchical Explicit Language Memory for Non-Markovian Manipulation
 
-**[Project Page](https://kimspacehuni.github.io/HeLM/)**
+**[Project Page](https://kimspacehuni.github.io/HeLM/)** · **[Paper (arXiv:2611.02660)](https://arxiv.org/abs/2611.02660)**
 
-Most robot policies operate under a **Markovian assumption** — mapping only the current observation to an action — which causes them to fail at tasks requiring working memory (e.g., counting button presses, maintaining order of actions across episodes). **HeLM** addresses this by incorporating memory as a natural language into the robot's control loop, inspired by how humans use an *inner monologue* to track progress.
+HeLM (Hierarchical Explicit Language Memory) is a hierarchical vision-language model (VLM) and vision-language-action (VLA) framework from Seoul National University (SNU) for non-Markovian robot manipulation. It tracks progress within an instruction and retains relevant facts across instructions for inter-episode manipulation.
 
 HeLM decouples memory management from action generation through a two-level hierarchy:
 - **HLP (High-Level Policy)**: a fine-tuned VLM that maintains an explicit language memory buffer and monitors for task-relevant events.
@@ -83,6 +83,17 @@ The agent must retain information across task boundaries and episode resets.
 | E5 | Pick Place to Original Position | Restore objects to their originally observed locations |
 
 ---
+
+## Memory approaches compared
+
+| Method | Memory representation | How memory guides manipulation | Evaluation in the HeLM paper |
+|---|---|---|---|
+| **HeLM (SNU)** | Explicit language, split into working memory and episodic context | A high-level VLM separates event detection from memory and command updates. Episodic context carries relevant facts across instruction boundaries. | 85.7% intra-episode and 89.2% inter-episode mean subtask success. |
+| Keyframe-HLP | Visual keyframes of detected events | Shares HeLM’s high-level backbone and event supervision, with keyframes as its memory input. Keyframes accumulate across instructions in the inter-episode evaluation. | 72.9% intra-episode and 16.6% inter-episode mean subtask success. |
+| PCMB-π0 | Compressed latent bank of historical visual tokens | The HeLM paper adapts MemoryVLA’s Perceptual-Cognitive Memory Bank to π0 for action prediction. This adaptation resets memory at episode boundaries. | 39.5% intra-episode mean subtask success. Excluded from inter-episode evaluation. |
+| [Harness-Enhanced HELM (Zeng et al.)](https://arxiv.org/abs/2604.18791) | Episodic memory with CLIP-indexed keyframe retrieval | A state verifier predicts action failure, and a harness controller handles rollback and replanning. | Separate study. No head-to-head evaluation in the HeLM paper. |
+
+Baseline details and scores are from the [HeLM paper, §§5.1–5.2 and Appendix D.1](https://arxiv.org/html/2611.02660v1#S5). Scores for PCMB-π0 refer to the adaptation evaluated in that paper.
 
 ## Results
 
