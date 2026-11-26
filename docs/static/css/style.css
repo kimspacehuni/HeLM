@@ -684,6 +684,10 @@ footer { border-top: 1px solid var(--border); padding: 35px 0; }
 }
 @media (max-width: 380px) { .update-memory { grid-template-columns: 1fr; } .hlp-steps .step-tag { display: none; } }
 
+#overview .abstract-content { max-width: 760px; }
+
+#research-summary { margin-top: 24px; }
+
 #research-summary h3 {
   font-size: 18px;
   line-height: 1.4;
